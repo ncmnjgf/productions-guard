@@ -1,0 +1,72 @@
+{
+  "name": "production-guard",
+  "displayName": "Production Guard",
+  "description": "Automatically detect and remove console logs and debugger statements before production.",
+  "version": "1.0.0",
+  "publisher": "Dadaso Bandgar",
+  "icon": "images/icon.ico",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "console",
+    "remove console",
+    "debugger",
+    "clean logs",
+    "production",
+    "javascript",
+    "typescript"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "productionGuard.cleanFile",
+        "title": "Production Guard: Clean Console Logs"
+      }
+    ],
+    "configuration": {
+      "title": "Production Guard",
+      "properties": {
+        "productionGuard.removeTypes": {
+          "type": "array",
+          "default": [
+            "log",
+            "debug"
+          ],
+          "description": "Console methods to remove (log, debug, info, warn, error)"
+        },
+        "productionGuard.autoCleanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically clean console statements on save"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.23.0",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.27.0",
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
